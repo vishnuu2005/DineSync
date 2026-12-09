@@ -1,5 +1,5 @@
 import React from 'react';
-import { Clock, CheckCircle2, Flame, Bell, Utensils, CheckCheck, AlertCircle } from 'lucide-react';
+import { CheckCircle2, Flame, Bell, Utensils, CheckCheck, AlertCircle } from 'lucide-react';
 
 const steps = [
   { status: 'Confirmed', label: 'Confirmed', icon: CheckCircle2 },
