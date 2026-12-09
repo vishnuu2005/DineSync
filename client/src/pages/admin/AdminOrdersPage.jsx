@@ -8,7 +8,7 @@ import StatusBadge from '../../components/common/StatusBadge';
 import api from '../../services/api';
 import { getSocket } from '../../services/socket';
 import { handleImageError, getCategoryFallbackImage } from '../../utils/imageFallbacks';
-import { Search, Filter, Hash, RefreshCw, ClipboardList, CheckCircle2 } from 'lucide-react';
+import { Search, Hash, RefreshCw, ClipboardList } from 'lucide-react';
 
 const statusFilterOptions = ['All', 'Confirmed', 'Accepted', 'Preparing', 'Ready', 'Served', 'Completed', 'Cancelled', 'Pending_Payment'];
 
@@ -89,7 +89,7 @@ const AdminOrdersPage = () => {
       try {
         await api.delete(`/orders/${orderId}`);
         fetchOrders();
-      } catch (err) {
+      } catch {
         alert('Failed to delete order entry.');
       }
     }
