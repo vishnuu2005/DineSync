@@ -1,3 +1,7 @@
+/**
+ * @module categoryController
+ * @description Handles menu category CRUD operations.
+ */
 const Category = require('../models/Category');
 const Product = require('../models/Product');
 const AuditLog = require('../models/AuditLog');
