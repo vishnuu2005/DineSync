@@ -1,3 +1,6 @@
+/**
+ * Mongoose schema definition for immutable administrative audit trail entries.
+ */
 const mongoose = require('mongoose');
 
 const auditLogSchema = new mongoose.Schema(
