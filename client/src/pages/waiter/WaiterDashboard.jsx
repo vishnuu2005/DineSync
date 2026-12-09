@@ -1,29 +1,23 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { useAuth } from '../../context/AuthContext';
-import { useNavigate, Link } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import api from '../../services/api';
 import { getSocket } from '../../services/socket';
-import LoadingSpinner from '../../components/common/LoadingSpinner';
 import StatusBadge from '../../components/common/StatusBadge';
 import {
   Utensils,
   CheckCircle2,
   Clock,
-  Layers,
   Users,
   LogOut,
   RefreshCw,
   BellRing,
   RotateCcw,
-  Sparkles,
   Search,
-  Filter,
   Check,
   AlertCircle,
   ChefHat,
   X,
-  Coffee,
-  Info,
 } from 'lucide-react';
 
 const WaiterDashboard = () => {
@@ -125,7 +119,7 @@ const WaiterDashboard = () => {
       let res;
       try {
         res = await api.post(`/tables/${tableToReset._id}/reset-occupancy`);
-      } catch (postErr) {
+      } catch {
         // Fallback to PUT /tables/:id/status
         res = await api.put(`/tables/${tableToReset._id}/status`, { status: 'Available' });
       }
