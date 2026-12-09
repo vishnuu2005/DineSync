@@ -1,3 +1,6 @@
+/**
+ * Mongoose schema definition for customer order ratings and comments.
+ */
 const mongoose = require('mongoose');
 
 const feedbackSchema = new mongoose.Schema(
