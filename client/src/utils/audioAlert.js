@@ -60,4 +60,14 @@ export const playOrderChime = () => {
   }
 };
 
+/**
+ * Closes and resets the shared Web Audio API context.
+ */
+export const closeAudioContext = async () => {
+  if (audioCtx && audioCtx.state !== 'closed') {
+    await audioCtx.close();
+    audioCtx = null;
+  }
+};
+
 export default playOrderChime;
