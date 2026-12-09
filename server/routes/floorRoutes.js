@@ -1,3 +1,6 @@
+/**
+ * Express router for /api/floors dining zone endpoints.
+ */
 const express = require('express');
 const router = express.Router();
 const {
