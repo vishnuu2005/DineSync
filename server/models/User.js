@@ -1,3 +1,6 @@
+/**
+ * Mongoose schema definition for staff and customer user accounts with role-based access.
+ */
 const mongoose = require('mongoose');
 const bcrypt = require('bcryptjs');
 
