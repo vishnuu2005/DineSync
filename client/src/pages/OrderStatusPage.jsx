@@ -12,18 +12,11 @@ import api from '../services/api';
 import { getSocket } from '../services/socket';
 import {
   CheckCircle2,
-  Clock,
   Download,
-  Share2,
   RefreshCw,
   ArrowLeft,
   FileText,
-  Utensils,
-  MapPin,
-  Calendar,
-  CreditCard,
   ChefHat,
-  Sparkles,
 } from 'lucide-react';
 
 const OrderStatusPage = () => {
@@ -45,7 +38,7 @@ const OrderStatusPage = () => {
         spread: 60,
         origin: { y: 0.6 },
       });
-    } catch (e) {}
+    } catch {}
 
     // Real-time Socket.IO listener for live kitchen updates
     const socket = getSocket();
