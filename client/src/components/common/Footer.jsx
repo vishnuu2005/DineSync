@@ -1,3 +1,6 @@
+/**
+ * Application footer displaying DineSync branding and quick links.
+ */
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Coffee, Heart, MapPin, Phone, Mail, Clock } from 'lucide-react';
