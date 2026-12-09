@@ -1,3 +1,7 @@
+/**
+ * @module tableController
+ * @description Handles table occupancy, QR token generation, and reset endpoints.
+ */
 const crypto = require('crypto');
 const mongoose = require('mongoose');
 const Table = require('../models/Table');
