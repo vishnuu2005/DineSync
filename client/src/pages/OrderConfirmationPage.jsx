@@ -8,7 +8,7 @@ import FeedbackForm from '../components/customer/FeedbackForm';
 import LoadingSpinner from '../components/common/LoadingSpinner';
 import api from '../services/api';
 import { getSocket } from '../services/socket';
-import { CheckCircle2, Clock, Hash, Utensils, RefreshCw, ArrowLeft, ClipboardList } from 'lucide-react';
+import { CheckCircle2, Clock, Utensils, RefreshCw, ClipboardList } from 'lucide-react';
 
 const OrderConfirmationPage = () => {
   const { id } = useParams();
