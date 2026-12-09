@@ -1,6 +1,6 @@
 import React, { useRef, useState } from 'react';
 import { QRCodeCanvas } from 'qrcode.react';
-import { Download, Printer, Users, Eye, Coffee, CheckCircle2, QrCode, RefreshCw, AlertTriangle } from 'lucide-react';
+import { Download, Printer, Eye, RefreshCw } from 'lucide-react';
 import api from '../../services/api';
 
 const TableQRCode = ({ table, onView, onRegenerate }) => {
