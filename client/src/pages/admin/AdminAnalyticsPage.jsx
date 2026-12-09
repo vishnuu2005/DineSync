@@ -3,7 +3,7 @@ import AdminSidebar from '../../components/admin/AdminSidebar';
 import AdminHeader from '../../components/admin/AdminHeader';
 import LoadingSpinner from '../../components/common/LoadingSpinner';
 import api from '../../services/api';
-import { BarChart3, TrendingUp, Award, DollarSign, RefreshCw, Layers } from 'lucide-react';
+import { BarChart3, TrendingUp, Award, RefreshCw } from 'lucide-react';
 import {
   BarChart,
   Bar,
