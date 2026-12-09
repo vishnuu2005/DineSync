@@ -94,7 +94,7 @@ const AdminDashboard = () => {
       try {
         await api.delete(`/orders/${orderId}`);
         fetchDashboardData();
-      } catch (err) {
+      } catch {
         alert('Failed to delete order.');
       }
     }
