@@ -1,3 +1,6 @@
+/**
+ * Shopping cart & table QR session context for DineSync customer ordering.
+ */
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import api from '../services/api';
 
