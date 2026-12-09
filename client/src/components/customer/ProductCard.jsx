@@ -1,6 +1,6 @@
 import React from 'react';
 import { useCart } from '../../context/CartContext';
-import { Plus, Minus, ShoppingBag, Check } from 'lucide-react';
+import { Plus, Minus, ShoppingBag } from 'lucide-react';
 import { handleImageError, getCategoryFallbackImage } from '../../utils/imageFallbacks';
 
 const ProductCard = ({ product }) => {
