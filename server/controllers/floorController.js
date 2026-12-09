@@ -1,3 +1,7 @@
+/**
+ * @module floorController
+ * @description Handles restaurant floor & section management.
+ */
 const Floor = require('../models/Floor');
 const Table = require('../models/Table');
 const AuditLog = require('../models/AuditLog');
