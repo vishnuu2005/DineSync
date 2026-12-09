@@ -1,6 +1,6 @@
 import React from 'react';
 import { useAuth } from '../../context/AuthContext';
-import { Menu, Bell, Search, ShieldCheck } from 'lucide-react';
+import { Menu, Bell, ShieldCheck } from 'lucide-react';
 
 const AdminHeader = ({ title, subtitle, onToggleMobileSidebar }) => {
   const { user } = useAuth();
