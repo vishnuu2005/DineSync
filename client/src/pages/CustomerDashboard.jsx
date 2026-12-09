@@ -11,7 +11,6 @@ import LoadingSpinner from '../components/common/LoadingSpinner';
 import api from '../services/api';
 import {
   Coffee,
-  Sparkles,
   ShoppingBag,
   Utensils,
   ArrowRight,
@@ -19,8 +18,6 @@ import {
   Users,
   AlertCircle,
   CheckCircle2,
-  Clock,
-  ShieldCheck,
 } from 'lucide-react';
 
 const CustomerDashboard = () => {
