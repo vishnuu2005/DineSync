@@ -38,4 +38,10 @@ export const disconnectSocket = () => {
   }
 };
 
+/**
+ * Returns true when the Socket.IO client is actively connected.
+ * @returns {boolean}
+ */
+export const isSocketConnected = () => Boolean(socket && socket.connected);
+
 export default getSocket;
