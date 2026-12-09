@@ -1,3 +1,6 @@
+/**
+ * Mongoose schema definition for restaurant dining floors and seating zones.
+ */
 const mongoose = require('mongoose');
 
 const floorSchema = new mongoose.Schema(
