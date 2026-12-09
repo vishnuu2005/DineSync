@@ -3,7 +3,7 @@ import AdminSidebar from '../../components/admin/AdminSidebar';
 import AdminHeader from '../../components/admin/AdminHeader';
 import LoadingSpinner from '../../components/common/LoadingSpinner';
 import api from '../../services/api';
-import { Users, Mail, Phone, Calendar, ShoppingBag, DollarSign, Search } from 'lucide-react';
+import { ShoppingBag, Search } from 'lucide-react';
 
 const AdminCustomersPage = () => {
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
