@@ -50,9 +50,10 @@ const StatusBadge = ({ status, size = 'normal' }) => {
 
   return (
     <span
+      aria-label={`Order status: ${activeConfig.label}`}
       className={`inline-flex items-center rounded-full border shadow-2xs font-medium ${activeConfig.bg} ${sizeClasses}`}
     >
-      <IconComponent className={size === 'small' ? 'w-3 h-3' : 'w-3.5 h-3.5'} />
+      <IconComponent aria-hidden="true" className={size === 'small' ? 'w-3 h-3' : 'w-3.5 h-3.5'} />
       {activeConfig.label}
     </span>
   );
