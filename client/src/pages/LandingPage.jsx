@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import Navbar from '../components/common/Navbar';
 import Footer from '../components/common/Footer';
 import { useCart } from '../context/CartContext';
-import { Coffee, Utensils, QrCode, Clock, Sparkles, ChevronRight, Award, ShieldCheck } from 'lucide-react';
+import { Coffee, Sparkles, ChevronRight, Award } from 'lucide-react';
 
 const LandingPage = () => {
   const { selectedTable, tableToken } = useCart();
