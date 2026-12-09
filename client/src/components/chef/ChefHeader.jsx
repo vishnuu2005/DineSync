@@ -1,7 +1,7 @@
 import React from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
-import { Utensils, LogOut, RefreshCw, Clock, Coffee, Shield } from 'lucide-react';
+import { Utensils, LogOut, RefreshCw, Shield } from 'lucide-react';
 
 const ChefHeader = ({ onRefresh, refreshing, activeOrderCount }) => {
   const { user, logout, isAdmin } = useAuth();
