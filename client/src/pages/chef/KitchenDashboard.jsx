@@ -11,11 +11,9 @@ import {
   Flame,
   Bell,
   CheckCheck,
-  RefreshCw,
   Layers,
   Volume2,
   VolumeX,
-  Sparkles,
 } from 'lucide-react';
 
 const KitchenDashboard = () => {
