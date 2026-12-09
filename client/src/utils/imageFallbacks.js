@@ -15,7 +15,11 @@ export const getCategoryFallbackImage = (category) => {
   return key ? CATEGORY_FALLBACK_IMAGES[key] : CATEGORY_FALLBACK_IMAGES.Other;
 };
 
+/**
+ * Replaces a broken image element source with its category fallback image.
+ */
 export const handleImageError = (e, category) => {
+  if (!e || !e.currentTarget) return;
   e.currentTarget.onerror = null;
   e.currentTarget.src = getCategoryFallbackImage(category);
 };
