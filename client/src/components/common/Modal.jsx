@@ -21,12 +21,16 @@ const Modal = ({ isOpen, onClose, title, children, maxWidth = 'max-w-md' }) => {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-in fade-in duration-200">
       <div
+        role="dialog"
+        aria-modal="true"
         className={`bg-white w-full ${maxWidth} rounded-2xl shadow-2xl border border-[#D4A373]/30 overflow-hidden transform transition-all animate-in zoom-in-95 duration-200`}
       >
         {/* Header */}
         <div className="flex items-center justify-between px-6 py-4 border-b border-gray-100 bg-[#FAF7F2]">
           <h3 className="font-[#Outfit] font-bold text-lg text-[#2C1810]">{title}</h3>
           <button
+            type="button"
+            aria-label="Close modal"
             onClick={onClose}
             className="p-1 rounded-lg text-gray-400 hover:text-gray-700 hover:bg-gray-200/50 transition-colors"
           >
