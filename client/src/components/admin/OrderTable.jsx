@@ -1,6 +1,6 @@
 import React from 'react';
 import StatusBadge from '../common/StatusBadge';
-import { Eye, Trash2, CheckCircle, Clock } from 'lucide-react';
+import { Eye, Trash2, Clock } from 'lucide-react';
 
 const statusOptions = ['Confirmed', 'Accepted', 'Preparing', 'Ready', 'Served', 'Completed', 'Cancelled'];
 
