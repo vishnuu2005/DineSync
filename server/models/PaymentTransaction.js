@@ -1,3 +1,6 @@
+/**
+ * Mongoose schema definition for Razorpay payment transactions and refund records.
+ */
 const mongoose = require('mongoose');
 
 const paymentTransactionSchema = new mongoose.Schema(
