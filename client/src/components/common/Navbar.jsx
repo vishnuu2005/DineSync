@@ -1,3 +1,6 @@
+/**
+ * Primary navigation bar component for customer and staff routes.
+ */
 import React, { useState } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
