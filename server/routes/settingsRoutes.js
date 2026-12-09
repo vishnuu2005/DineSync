@@ -1,3 +1,6 @@
+/**
+ * Express router for /api/settings restaurant configuration endpoints.
+ */
 const express = require('express');
 const router = express.Router();
 const {
