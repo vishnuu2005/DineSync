@@ -1,3 +1,7 @@
+/**
+ * @module paymentService
+ * @description Handles Razorpay SDK wrapper and HMAC SHA-256 signature verification.
+ */
 const crypto = require('crypto');
 const Razorpay = require('razorpay');
 const PaymentTransaction = require('../models/PaymentTransaction');
