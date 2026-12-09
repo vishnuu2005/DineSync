@@ -1,3 +1,7 @@
+/**
+ * @module userController
+ * @description Handles staff management and admin analytics endpoints.
+ */
 const User = require('../models/User');
 const Order = require('../models/Order');
 const Table = require('../models/Table');
