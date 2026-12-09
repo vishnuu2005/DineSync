@@ -13,7 +13,6 @@ import {
   Phone,
   Mail,
   MapPin,
-  ShieldCheck,
   CreditCard,
 } from 'lucide-react';
 
