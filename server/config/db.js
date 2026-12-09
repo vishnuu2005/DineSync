@@ -64,6 +64,9 @@ const connectDB = async () => {
 };
 
 const gracefulShutdown = async () => {
+  try {
+    await mongoose.connection.close();
+  } catch (_) {}
   if (mongoMemoryServer) {
     try {
       await mongoMemoryServer.stop();
