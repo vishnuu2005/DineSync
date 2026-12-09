@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
-import { Coffee, Lock, Mail, ArrowRight, ShieldCheck, AlertCircle, Utensils } from 'lucide-react';
+import { Lock, Mail, ArrowRight, AlertCircle, Utensils } from 'lucide-react';
 
 const WaiterLoginPage = () => {
   const [email, setEmail] = useState('');
