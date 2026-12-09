@@ -4,7 +4,7 @@ import { useAuth } from '../context/AuthContext';
 import { useCart } from '../context/CartContext';
 import Navbar from '../components/common/Navbar';
 import Footer from '../components/common/Footer';
-import { Coffee, Mail, Lock, ArrowRight, AlertCircle, Shield, QrCode, CheckCircle2 } from 'lucide-react';
+import { Coffee, Mail, Lock, ArrowRight, AlertCircle, QrCode } from 'lucide-react';
 
 const LoginPage = () => {
   const [email, setEmail] = useState('');
