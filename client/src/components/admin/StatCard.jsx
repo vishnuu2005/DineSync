@@ -1,3 +1,6 @@
+/**
+ * Reusable KPI metric card for the Admin dashboard.
+ */
 import React from 'react';
 
 const StatCard = ({ title, value, icon: Icon, color = 'brown', trend, subtext }) => {
