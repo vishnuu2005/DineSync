@@ -10,12 +10,9 @@ import {
   Plus,
   Edit2,
   Trash2,
-  Eye,
   Check,
   X,
   Search,
-  Coffee,
-  Sparkles,
   Upload,
   CheckCircle2,
 } from 'lucide-react';
@@ -165,7 +162,7 @@ const AdminMenuPage = () => {
     try {
       await api.put(`/products/${product._id}`, { available: !product.available });
       fetchProducts();
-    } catch (err) {
+    } catch {
       alert('Failed to update availability.');
     }
   };
@@ -175,7 +172,7 @@ const AdminMenuPage = () => {
       try {
         await api.delete(`/products/${id}`);
         fetchProducts();
-      } catch (err) {
+      } catch {
         alert('Failed to delete menu item.');
       }
     }
