@@ -1,3 +1,6 @@
+/**
+ * Verifies JWT from HTTP-only cookie or Authorization Bearer header and attaches req.user.
+ */
 const jwt = require('jsonwebtoken');
 const User = require('../models/User');
 
@@ -13,7 +16,7 @@ const protect = async (req, res, next) => {
     req.headers.authorization &&
     req.headers.authorization.startsWith('Bearer ')
   ) {
-    token = req.headers.authorization.split(' ')[1];
+    token = req.headers.authorization.split(' ')[1]?.trim();
   }
 
   if (!token) {
