@@ -1,3 +1,6 @@
+/**
+ * Mongoose schema definition for customer orders, line items, GST totals, and kitchen status.
+ */
 const mongoose = require('mongoose');
 const crypto = require('crypto');
 
