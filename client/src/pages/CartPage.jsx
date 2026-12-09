@@ -13,18 +13,12 @@ import {
   Plus,
   Minus,
   ArrowLeft,
-  CheckCircle2,
   AlertCircle,
-  Utensils,
-  Users,
   MessageSquare,
   CreditCard,
   QrCode,
   ShieldCheck,
-  Phone,
   User,
-  Sparkles,
-  Lock,
 } from 'lucide-react';
 
 const CartPage = () => {
@@ -167,7 +161,7 @@ const CartPage = () => {
               clearCart();
               resetGuestInfo();
               navigate(`/order-status/${newOrder.publicAccessToken}`);
-            } catch (verErr) {
+            } catch {
               setServerError('Payment verification error. Please notify staff with order ID: ' + newOrder.orderNumber);
             }
           },
