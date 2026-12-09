@@ -1,3 +1,6 @@
+/**
+ * Express router for /api/orders order management endpoints.
+ */
 const express = require('express');
 const router = express.Router();
 const {
