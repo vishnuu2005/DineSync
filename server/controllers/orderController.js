@@ -1,3 +1,7 @@
+/**
+ * @module orderController
+ * @description Handles order lifecycle, server-side pricing, and GST receipt generation.
+ */
 const mongoose = require('mongoose');
 const Order = require('../models/Order');
 const Table = require('../models/Table');
