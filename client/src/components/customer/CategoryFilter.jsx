@@ -13,7 +13,7 @@ const categories = [
 
 const CategoryFilter = ({ activeCategory, onSelectCategory }) => {
   return (
-    <div className="flex items-center gap-2 overflow-x-auto pb-2 custom-scrollbar no-scrollbar">
+    <div role="group" aria-label="Menu categories" className="flex items-center gap-2 overflow-x-auto pb-2 custom-scrollbar no-scrollbar">
       {categories.map((cat) => {
         const Icon = cat.icon;
         const isSelected = activeCategory === cat.name;
@@ -21,6 +21,8 @@ const CategoryFilter = ({ activeCategory, onSelectCategory }) => {
         return (
           <button
             key={cat.name}
+            type="button"
+            aria-pressed={isSelected}
             onClick={() => onSelectCategory(cat.name)}
             className={`flex items-center gap-2 px-4 py-2.5 rounded-xl font-semibold text-xs whitespace-nowrap transition-all duration-200 shrink-0 ${
               isSelected
