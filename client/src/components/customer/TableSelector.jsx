@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import api from '../../services/api';
 import { getSocket } from '../../services/socket';
-import { Users, Layers, AlertCircle, CheckCircle2, Clock, Lock, QrCode } from 'lucide-react';
+import { Users, Layers, Lock } from 'lucide-react';
 
 const TableSelector = ({ selectedTable, onSelectTable, isQrLocked }) => {
   const [tables, setTables] = useState({ 'Ground Floor': [], 'First Floor': [] });
