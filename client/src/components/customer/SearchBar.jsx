@@ -9,6 +9,7 @@ const SearchBar = ({ searchTerm, setSearchTerm, placeholder = 'Search espresso, 
       </div>
       <input
         type="text"
+        aria-label="Search menu items"
         value={searchTerm}
         onChange={(e) => setSearchTerm(e.target.value)}
         placeholder={placeholder}
@@ -16,6 +17,8 @@ const SearchBar = ({ searchTerm, setSearchTerm, placeholder = 'Search espresso, 
       />
       {searchTerm && (
         <button
+          type="button"
+          aria-label="Clear search"
           onClick={() => setSearchTerm('')}
           className="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-400 hover:text-gray-600"
         >
