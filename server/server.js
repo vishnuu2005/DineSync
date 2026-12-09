@@ -134,6 +134,11 @@ if (fs.existsSync(clientDistPath)) {
   });
 }
 
+// 404 handler for unmatched API routes
+app.use('/api/*', (req, res) => {
+  res.status(404).json({ message: `API endpoint not found: ${req.method} ${req.originalUrl}` });
+});
+
 // Global error handler
 app.use((err, req, res, next) => {
   console.error('API Error:', err.stack);
