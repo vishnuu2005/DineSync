@@ -1,3 +1,7 @@
+/**
+ * @module authController
+ * @description Handles authentication & JWT cookie issuance.
+ */
 const User = require('../models/User');
 const AuditLog = require('../models/AuditLog');
 const generateToken = require('../utils/generateToken');
