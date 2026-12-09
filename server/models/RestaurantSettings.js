@@ -1,3 +1,6 @@
+/**
+ * Mongoose schema definition for global restaurant profile, GSTIN, and tax configuration.
+ */
 const mongoose = require('mongoose');
 
 const restaurantSettingsSchema = new mongoose.Schema(
