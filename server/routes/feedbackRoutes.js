@@ -1,3 +1,6 @@
+/**
+ * Express router for /api/feedback customer rating endpoints.
+ */
 const express = require('express');
 const router = express.Router();
 const { submitFeedback, getFeedbackForOrder, getAllFeedback } = require('../controllers/feedbackController');
