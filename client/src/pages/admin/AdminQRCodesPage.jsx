@@ -8,15 +8,10 @@ import { QRCodeCanvas } from 'qrcode.react';
 import api from '../../services/api';
 import { getSocket } from '../../services/socket';
 import {
-  QrCode,
   Printer,
-  Download,
   Layers,
-  Users,
   RefreshCw,
   ExternalLink,
-  Sparkles,
-  CheckCircle2,
 } from 'lucide-react';
 
 const AdminQRCodesPage = () => {
