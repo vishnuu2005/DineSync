@@ -1,3 +1,6 @@
+/**
+ * Express router for /api/tables table and QR code endpoints.
+ */
 const express = require('express');
 const router = express.Router();
 const {
