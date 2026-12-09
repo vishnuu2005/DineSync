@@ -1,3 +1,6 @@
+/**
+ * Socket.IO server initialization and singleton accessor for real-time order & KDS events.
+ */
 const { Server } = require('socket.io');
 
 let io = null;
@@ -14,8 +17,8 @@ const initSocket = (httpServer) => {
   io.on('connection', (socket) => {
     // Client connected
     socket.on('joinOrder', (orderId) => {
-      if (orderId) {
-        socket.join(`order_${orderId}`);
+      if (typeof orderId === 'string' && orderId.trim().length > 0) {
+        socket.join(`order_${orderId.trim()}`);
       }
     });
 
