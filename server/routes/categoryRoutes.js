@@ -1,3 +1,6 @@
+/**
+ * Express router for /api/categories menu category endpoints.
+ */
 const express = require('express');
 const router = express.Router();
 const {
