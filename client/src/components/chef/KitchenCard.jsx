@@ -1,3 +1,6 @@
+/**
+ * Real-time Kitchen Display System (KDS) order ticket card.
+ */
 import React from 'react';
 import { Clock, Users, User, CheckCircle2, Flame, Bell, CheckCheck, MessageSquare, ShieldCheck } from 'lucide-react';
 
