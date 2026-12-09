@@ -1,3 +1,7 @@
+/**
+ * @module settingsController
+ * @description Handles restaurant settings and audit log retrieval.
+ */
 const RestaurantSettings = require('../models/RestaurantSettings');
 const AuditLog = require('../models/AuditLog');
 
