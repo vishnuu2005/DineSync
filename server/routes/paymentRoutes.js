@@ -1,3 +1,6 @@
+/**
+ * Express router for /api/payments Razorpay transaction endpoints.
+ */
 const express = require('express');
 const router = express.Router();
 const {
