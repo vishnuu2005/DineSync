@@ -5,16 +5,8 @@ import LoadingSpinner from '../../components/common/LoadingSpinner';
 import Modal from '../../components/common/Modal';
 import api from '../../services/api';
 import {
-  CreditCard,
   Search,
   Filter,
-  CheckCircle2,
-  AlertCircle,
-  RotateCcw,
-  Download,
-  Calendar,
-  DollarSign,
-  ShieldCheck,
 } from 'lucide-react';
 
 const AdminBillingPage = () => {
