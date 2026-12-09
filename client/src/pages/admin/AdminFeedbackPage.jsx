@@ -3,7 +3,7 @@ import AdminSidebar from '../../components/admin/AdminSidebar';
 import AdminHeader from '../../components/admin/AdminHeader';
 import LoadingSpinner from '../../components/common/LoadingSpinner';
 import api from '../../services/api';
-import { Star, MessageSquare, RefreshCw, Award, Users, ThumbsUp, Calendar } from 'lucide-react';
+import { Star, MessageSquare, RefreshCw } from 'lucide-react';
 
 const AdminFeedbackPage = () => {
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
