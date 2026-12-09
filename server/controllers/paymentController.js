@@ -1,3 +1,7 @@
+/**
+ * @module paymentController
+ * @description Handles Razorpay payment initiation, HMAC verification, and refunds.
+ */
 const PaymentTransaction = require('../models/PaymentTransaction');
 const Order = require('../models/Order');
 const AuditLog = require('../models/AuditLog');
