@@ -1,3 +1,7 @@
+/**
+ * @module productController
+ * @description Handles menu product catalog & availability management.
+ */
 const Product = require('../models/Product');
 const Category = require('../models/Category');
 const AuditLog = require('../models/AuditLog');
