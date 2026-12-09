@@ -1,5 +1,5 @@
 import React from 'react';
-import { Bell, Users, Clock, CheckCircle2, X, Utensils } from 'lucide-react';
+import { Bell, Users, CheckCircle2, X } from 'lucide-react';
 
 const NewOrderModal = ({ order, onAccept, onClose }) => {
   if (!order) return null;
