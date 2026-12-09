@@ -8,12 +8,7 @@ import {
   Layers,
   Plus,
   Edit2,
-  Trash2,
   Users,
-  CheckCircle2,
-  AlertCircle,
-  RefreshCw,
-  Sparkles,
 } from 'lucide-react';
 
 const AdminFloorsPage = () => {
