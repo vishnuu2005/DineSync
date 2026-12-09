@@ -1,3 +1,6 @@
+/**
+ * Role-based access control (RBAC) middleware guards for Admin, Chef, and Waiter routes.
+ */
 const adminOnly = (req, res, next) => {
   if (req.user && req.user.role === 'admin') {
     return next();
