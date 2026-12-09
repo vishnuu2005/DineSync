@@ -1,3 +1,6 @@
+/**
+ * Authentication context providing staff session state, login, and logout helpers.
+ */
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import api from '../services/api';
 
