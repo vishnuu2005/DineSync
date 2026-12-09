@@ -1,3 +1,6 @@
+/**
+ * Mongoose schema definition for menu categories for organizing dishes.
+ */
 const mongoose = require('mongoose');
 
 const categorySchema = new mongoose.Schema(
