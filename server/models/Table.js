@@ -1,3 +1,6 @@
+/**
+ * Mongoose schema definition for dining tables, seating capacity, occupancy, and QR tokens.
+ */
 const mongoose = require('mongoose');
 const crypto = require('crypto');
 
