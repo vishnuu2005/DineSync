@@ -6,12 +6,6 @@ import api from '../../services/api';
 import {
   ShieldAlert,
   Search,
-  Filter,
-  Calendar,
-  User,
-  Clock,
-  Activity,
-  Tag,
 } from 'lucide-react';
 
 const AdminAuditLogsPage = () => {
