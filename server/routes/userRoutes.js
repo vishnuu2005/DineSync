@@ -1,3 +1,6 @@
+/**
+ * Express router for /api/users staff and customer management endpoints.
+ */
 const express = require('express');
 const router = express.Router();
 const {
