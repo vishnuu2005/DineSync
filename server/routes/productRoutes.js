@@ -1,3 +1,6 @@
+/**
+ * Express router for /api/products menu product endpoints.
+ */
 const express = require('express');
 const router = express.Router();
 const {
