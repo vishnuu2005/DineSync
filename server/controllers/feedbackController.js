@@ -1,3 +1,7 @@
+/**
+ * @module feedbackController
+ * @description Handles customer feedback & rating endpoints.
+ */
 const Feedback = require('../models/Feedback');
 const Order = require('../models/Order');
 
