@@ -13,8 +13,6 @@ import {
   Shield,
   ChefHat,
   Utensils,
-  CheckCircle2,
-  AlertCircle,
 } from 'lucide-react';
 
 const AdminStaffPage = () => {
