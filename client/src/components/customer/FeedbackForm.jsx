@@ -1,3 +1,6 @@
+/**
+ * Customer post-order star rating and feedback submission form.
+ */
 import React, { useState, useEffect } from 'react';
 import api from '../../services/api';
 import { Star, Send, CheckCircle2, MessageSquare, AlertCircle } from 'lucide-react';
