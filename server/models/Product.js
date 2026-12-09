@@ -1,3 +1,6 @@
+/**
+ * Mongoose schema definition for menu items, pricing, dietary flags, and availability.
+ */
 const mongoose = require('mongoose');
 
 const productSchema = new mongoose.Schema(
