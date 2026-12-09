@@ -1,3 +1,6 @@
+/**
+ * Customer registration page with optional table QR token binding.
+ */
 import React, { useState, useEffect } from 'react';
 import { Link, useNavigate, useLocation, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
