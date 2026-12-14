@@ -29,7 +29,7 @@ const CartPage = () => {
     tableToken,
     isQrLocked,
     unlockTable,
-    tableOccupiedNotice,
+    tableOccupiedNotice: _tableOccupiedNotice,
     numberOfPersons,
     setNumberOfPersons,
     customerName,
@@ -39,7 +39,7 @@ const CartPage = () => {
     specialInstructions,
     setSpecialInstructions,
     updateQuantity,
-    removeFromCart,
+    removeFromCart: _removeFromCart,
     clearCart,
     resetGuestInfo,
     subtotal,
@@ -53,10 +53,10 @@ const CartPage = () => {
   const navigate = useNavigate();
 
   const [tableError, setTableError] = useState('');
-  const [personsError, setPersonsError] = useState('');
+  const [_personsError, setPersonsError] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [serverError, setServerError] = useState('');
-  const [paymentStep, setPaymentStep] = useState(false);
+  const [_paymentStep, _setPaymentStep] = useState(false);
 
   const handleSelectTable = (table) => {
     if (isQrLocked) return;
@@ -70,7 +70,7 @@ const CartPage = () => {
     }
   };
 
-  const handlePersonsChange = (e) => {
+  const _handlePersonsChange = (e) => {
     const val = e.target.value;
     setNumberOfPersons(val);
 
