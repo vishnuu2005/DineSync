@@ -23,3 +23,14 @@
 - `GET /api/admin/payments` — Payment ledger
 - `POST /api/admin/payments/:id/refund` — Process Razorpay refund
 - `GET /api/admin/audit-logs` — Immutable admin audit trail
+
+## Webhooks & Real-Time Socket.IO Events
+
+### Razorpay Webhook
+- `POST /api/webhooks/razorpay` — Verifies `x-razorpay-signature` using raw request body HMAC SHA-256.
+
+### Socket.IO Events
+- `joinOrder(orderId)` — Joins room `order_<orderId>` for live customer tracking.
+- `newOrder` — Emitted to KDS when payment is verified.
+- `orderStatusUpdated` — Emitted on kitchen/waiter state transitions.
+- `tableUpdated` — Emitted on occupancy changes or table resets.
