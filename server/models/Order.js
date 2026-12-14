@@ -214,4 +214,7 @@ orderSchema.pre('save', function (next) {
   next();
 });
 
+orderSchema.index({ status: 1, createdAt: -1 });
+orderSchema.index({ table: 1, status: 1 });
+
 module.exports = mongoose.model('Order', orderSchema);
