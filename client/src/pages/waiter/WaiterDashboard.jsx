@@ -1,3 +1,6 @@
+/**
+ * Waiter Dispatch dashboard for serving ready orders and resetting table occupancy.
+ */
 import React, { useState, useEffect, useMemo } from 'react';
 import { useAuth } from '../../context/AuthContext';
 import { useNavigate } from 'react-router-dom';
@@ -214,8 +217,7 @@ const WaiterDashboard = () => {
               <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0" />
             )}
             <span>{toastMessage.text}</span>
-            <button
-              onClick={() => setToastMessage(null)}
+            <button type="button" onClick={() => setToastMessage(null)}
               className="ml-2 text-gray-400 hover:text-white"
             >
               <X className="w-4 h-4" />
@@ -245,16 +247,14 @@ const WaiterDashboard = () => {
         </div>
 
         <div className="flex items-center gap-3">
-          <button
-            onClick={fetchWaiterData}
+          <button type="button" onClick={fetchWaiterData}
             title="Refresh floor and order status"
             className="p-2.5 rounded-xl bg-[#281B15] hover:bg-[#3A2218] text-gray-300 hover:text-white text-xs font-semibold flex items-center gap-1.5 transition-colors border border-[#8B5E3C]/30"
           >
             <RefreshCw className="w-4 h-4" />
             <span className="hidden sm:inline">Refresh</span>
           </button>
-          <button
-            onClick={() => {
+          <button type="button" onClick={() => {
               logout();
               navigate('/waiter/login');
             }}
@@ -368,8 +368,7 @@ const WaiterDashboard = () => {
                     </p>
                   )}
 
-                  <button
-                    onClick={() => handleMarkServed(order._id)}
+                  <button type="button" onClick={() => handleMarkServed(order._id)}
                     disabled={updatingOrderId === order._id}
                     className="w-full py-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-2xl text-xs font-extrabold flex items-center justify-center gap-2 shadow-md hover:shadow-lg transition-transform active:scale-95 disabled:opacity-50 cursor-pointer"
                   >
@@ -459,8 +458,7 @@ const WaiterDashboard = () => {
 
                     {/* Reset Occupancy Action Button */}
                     <div className="pt-2">
-                      <button
-                        onClick={() => {
+                      <button type="button" onClick={() => {
                           if (correspondingTable) {
                             setConfirmModal({
                               isOpen: true,
@@ -512,8 +510,7 @@ const WaiterDashboard = () => {
 
             {/* Status Filter Badges */}
             <div className="flex items-center gap-2 flex-wrap">
-              <button
-                onClick={() => setStatusFilter('All')}
+              <button type="button" onClick={() => setStatusFilter('All')}
                 className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                   statusFilter === 'All'
                     ? 'bg-[#2C1810] text-[#FAEDCD] shadow-xs'
@@ -522,8 +519,7 @@ const WaiterDashboard = () => {
               >
                 All Tables ({tables.length})
               </button>
-              <button
-                onClick={() => setStatusFilter('Occupied')}
+              <button type="button" onClick={() => setStatusFilter('Occupied')}
                 className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                   statusFilter === 'Occupied'
                     ? 'bg-amber-600 text-white shadow-xs'
@@ -532,8 +528,7 @@ const WaiterDashboard = () => {
               >
                 Occupied ({occupiedCount})
               </button>
-              <button
-                onClick={() => setStatusFilter('Available')}
+              <button type="button" onClick={() => setStatusFilter('Available')}
                 className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                   statusFilter === 'Available'
                     ? 'bg-emerald-600 text-white shadow-xs'
@@ -548,8 +543,7 @@ const WaiterDashboard = () => {
           {/* Floor Tabs & Search Bar */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="flex items-center gap-2 overflow-x-auto pb-1 sm:pb-0 scrollbar-none">
-              <button
-                onClick={() => setActiveFloor('All')}
+              <button type="button" onClick={() => setActiveFloor('All')}
                 className={`px-3.5 py-1.5 rounded-xl text-xs font-bold shrink-0 transition-all cursor-pointer ${
                   activeFloor === 'All'
                     ? 'bg-[#8B5E3C] text-white shadow-xs'
@@ -583,8 +577,7 @@ const WaiterDashboard = () => {
                 className="w-full pl-9 pr-3 py-1.5 bg-[#FAF7F2] border border-[#D4A373]/30 rounded-xl text-xs text-gray-800 placeholder-gray-400 focus:outline-none focus:border-[#8B5E3C]"
               />
               {searchTable && (
-                <button
-                  onClick={() => setSearchTable('')}
+                <button type="button" onClick={() => setSearchTable('')}
                   className="absolute right-2.5 top-2 text-gray-400 hover:text-gray-600 text-xs"
                 >
                   ×
@@ -665,8 +658,7 @@ const WaiterDashboard = () => {
                     <div className="mt-4 pt-3 border-t border-gray-200/60">
                       {isOccupied ? (
                         <div className="space-y-1.5">
-                          <button
-                            onClick={() =>
+                          <button type="button" onClick={() =>
                               setConfirmModal({
                                 isOpen: true,
                                 table,
@@ -689,8 +681,7 @@ const WaiterDashboard = () => {
                             <Check className="w-3.5 h-3.5 text-emerald-600" />
                             Ready for Guests
                           </span>
-                          <button
-                            onClick={() => handleToggleTableStatus(table, 'Occupied')}
+                          <button type="button" onClick={() => handleToggleTableStatus(table, 'Occupied')}
                             className="text-[10px] text-gray-500 hover:text-amber-800 font-bold underline cursor-pointer"
                             title="Mark table as Occupied for manual walk-in guests"
                           >
@@ -753,8 +744,7 @@ const WaiterDashboard = () => {
               <div className="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center border border-emerald-200">
                 <RotateCcw className="w-6 h-6" />
               </div>
-              <button
-                onClick={() => setConfirmModal({ isOpen: false, table: null, activeOrder: null })}
+              <button type="button" onClick={() => setConfirmModal({ isOpen: false, table: null, activeOrder: null })}
                 className="text-gray-400 hover:text-gray-600 p-1"
               >
                 <X className="w-5 h-5" />
