@@ -15,6 +15,8 @@ const AdminHeader = ({ title, subtitle, onToggleMobileSidebar }) => {
     <header className="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-[#D4A373]/20 px-6 py-4 flex items-center justify-between shadow-2xs">
       <div className="flex items-center gap-4">
         <button
+          type="button"
+          aria-label="Toggle navigation menu"
           onClick={onToggleMobileSidebar}
           className="lg:hidden p-2 rounded-xl text-[#2C1810] hover:bg-[#FAF7F2] focus:outline-none"
         >
