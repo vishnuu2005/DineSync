@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import AdminSidebar from '../../components/admin/AdminSidebar';
 import AdminHeader from '../../components/admin/AdminHeader';
 import OrderTable from '../../components/admin/OrderTable';
@@ -20,6 +20,30 @@ const AdminOrdersPage = () => {
   const [tableFilter, setTableFilter] = useState('');
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedOrder, setSelectedOrder] = useState(null);
+
+  const fetchOrders = useCallback(async () => {
+    try {
+      setLoading(true);
+      const params = new URLSearchParams();
+
+      if (selectedStatus !== 'All') {
+        params.append('status', selectedStatus);
+      }
+      if (tableFilter.trim()) {
+        params.append('tableNumber', tableFilter.trim());
+      }
+      if (searchQuery.trim()) {
+        params.append('search', searchQuery.trim());
+      }
+
+      const res = await api.get(`/orders?${params.toString()}`);
+      setOrders(res.data);
+    } catch (err) {
+      console.error('Fetch orders error:', err);
+    } finally {
+      setLoading(false);
+    }
+  }, [fetchOrders]);
 
   useEffect(() => {
     fetchOrders();
@@ -47,29 +71,7 @@ const AdminOrdersPage = () => {
   }, [selectedStatus, tableFilter]);
 
 
-  const fetchOrders = async () => {
-    try {
-      setLoading(true);
-      const params = new URLSearchParams();
 
-      if (selectedStatus !== 'All') {
-        params.append('status', selectedStatus);
-      }
-      if (tableFilter.trim()) {
-        params.append('tableNumber', tableFilter.trim());
-      }
-      if (searchQuery.trim()) {
-        params.append('search', searchQuery.trim());
-      }
-
-      const res = await api.get(`/orders?${params.toString()}`);
-      setOrders(res.data);
-    } catch (err) {
-      console.error('Fetch orders error:', err);
-    } finally {
-      setLoading(false);
-    }
-  };
 
   const handleStatusChange = async (orderId, newStatus) => {
     try {
