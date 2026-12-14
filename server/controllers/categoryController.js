@@ -11,7 +11,7 @@ const AuditLog = require('../models/AuditLog');
 // @access  Public
 const getCategories = async (req, res) => {
   try {
-    const categories = await Category.find({ isArchived: false }).sort({ displayOrder: 1, name: 1 });
+    const categories = await Category.find({ isArchived: false }).sort({ displayOrder: 1, name: 1 }).lean();
     res.json(categories);
   } catch (error) {
     console.error('Get categories error:', error);
@@ -31,7 +31,8 @@ const createCategory = async (req, res) => {
     }
 
     const trimmed = name.trim();
-    const existing = await Category.findOne({ name: { $regex: new RegExp(`^${trimmed}$`, 'i') } });
+    const escaped = trimmed.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const existing = await Category.findOne({ name: { $regex: new RegExp(`^${escaped}$`, 'i') } });
 
     if (existing) {
       if (existing.isArchived) {
