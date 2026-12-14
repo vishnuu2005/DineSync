@@ -1,3 +1,6 @@
+/**
+ * Real-time multi-step order status tracker for customer confirmation views.
+ */
 import React from 'react';
 import { CheckCircle2, Flame, Bell, Utensils, CheckCheck, AlertCircle } from 'lucide-react';
 
