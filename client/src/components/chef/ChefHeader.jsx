@@ -35,8 +35,7 @@ const ChefHeader = ({ onRefresh, refreshing, activeOrderCount }) => {
 
         {/* Actions */}
         <div className="flex items-center gap-3">
-          <button
-            onClick={onRefresh}
+          <button type="button" onClick={onRefresh}
             className={`px-3.5 py-2 rounded-xl bg-[#281B15] hover:bg-[#3C2A21] text-[#FAEDCD] text-xs font-bold flex items-center gap-2 border border-[#8B5E3C]/30 transition-all ${
               refreshing ? 'opacity-70' : ''
             }`}
@@ -54,8 +53,7 @@ const ChefHeader = ({ onRefresh, refreshing, activeOrderCount }) => {
             </Link>
           )}
 
-          <button
-            onClick={handleLogout}
+          <button type="button" onClick={handleLogout}
             className="p-2 rounded-xl bg-red-950/40 hover:bg-red-900/60 text-red-300 text-xs font-bold flex items-center gap-1.5 border border-red-800/40 transition-colors"
             title="Sign out kitchen portal"
           >
