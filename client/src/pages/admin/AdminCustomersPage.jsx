@@ -1,3 +1,6 @@
+/**
+ * Admin customer directory and order spend summary page.
+ */
 import React, { useState, useEffect } from 'react';
 import AdminSidebar from '../../components/admin/AdminSidebar';
 import AdminHeader from '../../components/admin/AdminHeader';
