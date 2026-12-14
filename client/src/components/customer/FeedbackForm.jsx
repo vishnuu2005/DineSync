@@ -1,7 +1,7 @@
 /**
  * Customer post-order star rating and feedback submission form.
  */
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import api from '../../services/api';
 import { Star, Send, CheckCircle2, MessageSquare, AlertCircle } from 'lucide-react';
 
@@ -15,15 +15,7 @@ const FeedbackForm = ({ orderId, isCompleted }) => {
   const [error, setError] = useState('');
   const [submitted, setSubmitted] = useState(false);
 
-  useEffect(() => {
-    if (orderId && isCompleted) {
-      checkExistingFeedback();
-    } else {
-      setLoading(false);
-    }
-  }, [orderId, isCompleted]);
-
-  const checkExistingFeedback = async () => {
+  const checkExistingFeedback = useCallback(async () => {
     try {
       setLoading(true);
       const res = await api.get(`/feedback/order/${orderId}`);
@@ -35,7 +27,15 @@ const FeedbackForm = ({ orderId, isCompleted }) => {
     } finally {
       setLoading(false);
     }
-  };
+  }, [orderId]);
+
+  useEffect(() => {
+    if (orderId && isCompleted) {
+      checkExistingFeedback();
+    } else {
+      setLoading(false);
+    }
+  }, [orderId, isCompleted, checkExistingFeedback]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
