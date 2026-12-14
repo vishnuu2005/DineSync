@@ -36,7 +36,7 @@ const RegisterPage = () => {
     } else if (urlTable) {
       setTableFromQR(urlTable);
     }
-  }, [urlTable, urlToken]);
+  }, [urlTable, urlToken, setTableFromToken, setTableFromQR]);
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
