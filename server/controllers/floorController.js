@@ -11,7 +11,7 @@ const AuditLog = require('../models/AuditLog');
 // @access  Public / Staff
 const getFloors = async (req, res) => {
   try {
-    const floors = await Floor.find({ isArchived: false }).sort({ displayOrder: 1, name: 1 });
+    const floors = await Floor.find({ isArchived: false }).sort({ displayOrder: 1, name: 1 }).lean();
     
     // Enrich with table count and availability
     const tables = await Table.find({ isArchived: false });
