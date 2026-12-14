@@ -1,3 +1,6 @@
+/**
+ * Reusable tabular order list component for the Admin orders view.
+ */
 import React from 'react';
 import StatusBadge from '../common/StatusBadge';
 import { Eye, Trash2, Clock } from 'lucide-react';

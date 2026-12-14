@@ -1,3 +1,6 @@
+/**
+ * Public DineSync landing page introducing table QR ordering and portals.
+ */
 import React from 'react';
 import { Link } from 'react-router-dom';
 import Navbar from '../components/common/Navbar';
