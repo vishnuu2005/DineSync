@@ -517,3 +517,13 @@ git push -u origin main
 
 ## 13. License
 Distributed under the **MIT License**. Built for modern dining hospitality.
+
+---
+
+## 📚 Additional Documentation
+- [API Reference](docs/API.md)
+- [System Architecture](docs/ARCHITECTURE.md)
+- [Testing Guide](docs/TESTING.md)
+- [Deployment Guide](docs/DEPLOYMENT.md)
+- [Contributing Guide](CONTRIBUTING.md)
+- [Security Policy](SECURITY.md)
