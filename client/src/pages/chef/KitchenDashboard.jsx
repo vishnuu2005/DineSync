@@ -1,3 +1,6 @@
+/**
+ * Real-time Kitchen Display System (KDS) for paid order preparation.
+ */
 import React, { useState, useEffect } from 'react';
 import ChefHeader from '../../components/chef/ChefHeader';
 import KitchenCard from '../../components/chef/KitchenCard';
