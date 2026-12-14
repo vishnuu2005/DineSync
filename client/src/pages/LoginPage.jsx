@@ -28,7 +28,7 @@ const LoginPage = () => {
     } else if (urlTable) {
       setTableFromQR(urlTable);
     }
-  }, [urlTable, urlToken]);
+  }, [urlTable, urlToken, setTableFromToken, setTableFromQR]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
