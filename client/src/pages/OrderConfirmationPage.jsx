@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import Navbar from '../components/common/Navbar';
 import Footer from '../components/common/Footer';
@@ -41,10 +41,10 @@ const OrderConfirmationPage = () => {
         socket.off('orderStatusUpdated');
       }
     };
-  }, [id]);
+  }, [id, fetchOrderDetails]);
 
 
-  const fetchOrderDetails = async () => {
+  const fetchOrderDetails = useCallback(async () => {
     try {
       setRefreshing(true);
       const res = await api.get(`/orders/${id}`);
@@ -56,7 +56,7 @@ const OrderConfirmationPage = () => {
       setLoading(false);
       setRefreshing(false);
     }
-  };
+  }, [id]);
 
   if (loading) {
     return (
