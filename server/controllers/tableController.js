@@ -5,6 +5,7 @@
 const crypto = require('crypto');
 const mongoose = require('mongoose');
 const Table = require('../models/Table');
+const { isValidObjectId } = require('../utils/validators');
 const Floor = require('../models/Floor');
 const Order = require('../models/Order');
 const RestaurantSettings = require('../models/RestaurantSettings');
@@ -238,6 +239,9 @@ const createTable = async (req, res) => {
 const updateTable = async (req, res) => {
   try {
     const { tableNumber, floor, floorId, capacity, description, status, isActive } = req.body;
+    if (!isValidObjectId(req.params.id)) {
+      return res.status(400).json({ message: 'Invalid table ID format.' });
+    }
     const table = await Table.findById(req.params.id);
 
     if (!table) {
