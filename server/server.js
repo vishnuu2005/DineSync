@@ -1,5 +1,7 @@
 const http = require('http');
 const express = require('express');
+const mongoose = require('mongoose');
+const requestLogger = require('./middleware/requestLogger');
 const cors = require('cors');
 const cookieParser = require('cookie-parser');
 const dotenv = require('dotenv');
@@ -44,6 +46,7 @@ app.use(
 );
 
 app.use(securityHeaders);
+app.use(requestLogger);
 app.use(cookieParser());
 
 // Express JSON with raw body capture for webhook HMAC signature verification & high-res image payloads
@@ -108,9 +111,11 @@ app.get('/api/audit-logs', protect, adminOnly, settingsController.getAuditLogs);
 
 // Health check endpoint
 app.get('/api/health', (req, res) => {
-  res.json({
-    status: 'healthy',
-    database: 'connected',
+  const dbConnected = mongoose.connection.readyState === 1;
+  res.status(dbConnected ? 200 : 503).json({
+    status: dbConnected ? 'healthy' : 'degraded',
+    database: dbConnected ? 'connected' : 'disconnected',
+    uptimeSeconds: Math.floor(process.uptime()),
     service: 'DineSync API',
   });
 });
