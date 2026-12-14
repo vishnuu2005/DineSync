@@ -1,3 +1,6 @@
+/**
+ * Admin restaurant profile, GSTIN, and tax rate configuration page.
+ */
 import React, { useState, useEffect } from 'react';
 import AdminSidebar from '../../components/admin/AdminSidebar';
 import AdminHeader from '../../components/admin/AdminHeader';
