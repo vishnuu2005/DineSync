@@ -13,6 +13,7 @@ import CartPage from './pages/CartPage';
 import OrderStatusPage from './pages/OrderStatusPage';
 import MyOrdersPage from './pages/MyOrdersPage';
 import NotFoundPage from './pages/NotFoundPage';
+import ErrorBoundary from './components/common/ErrorBoundary';
 
 // Chef KDS Pages
 import ChefLoginPage from './pages/chef/ChefLoginPage';
@@ -39,6 +40,7 @@ import AdminAuditLogsPage from './pages/admin/AdminAuditLogsPage';
 
 function App() {
   return (
+    <ErrorBoundary>
     <AuthProvider>
       <CartProvider>
         <Router>
@@ -192,6 +194,7 @@ function App() {
         </Router>
       </CartProvider>
     </AuthProvider>
+    </ErrorBoundary>
   );
 }
 
