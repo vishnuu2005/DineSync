@@ -71,4 +71,6 @@ productSchema.pre('save', function (next) {
   next();
 });
 
+productSchema.index({ category: 1, isAvailable: 1 });
+
 module.exports = mongoose.model('Product', productSchema);
