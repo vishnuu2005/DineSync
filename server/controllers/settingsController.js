@@ -85,7 +85,7 @@ const updateSettings = async (req, res) => {
 // @access  Private/Admin
 const getAuditLogs = async (req, res) => {
   try {
-    const logs = await AuditLog.find().sort({ createdAt: -1 }).limit(100);
+    const logs = await AuditLog.find().sort({ createdAt: -1 }).limit(100).lean();
     res.json(logs);
   } catch (error) {
     console.error('Get audit logs error:', error);
