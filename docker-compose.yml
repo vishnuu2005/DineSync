@@ -9,6 +9,11 @@ services:
       - "27017:27017"
     volumes:
       - dinesync-mongo-data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
     networks:
       - dinesync-network
 
@@ -38,7 +43,8 @@ services:
       - RESTAURANT_EMAIL=contact@dinesync.com
       - RESTAURANT_TAX_RATE=5.0
     depends_on:
-      - mongodb
+      mongodb:
+        condition: service_healthy
     networks:
       - dinesync-network
 
