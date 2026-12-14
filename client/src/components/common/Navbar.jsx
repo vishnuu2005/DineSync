@@ -43,7 +43,7 @@ const Navbar = () => {
   const isActive = (path) => location.pathname === path;
 
   return (
-    <nav className="sticky top-0 z-40 glass-panel border-b border-[#D4A373]/20 shadow-xs transition-all duration-300">
+    <nav aria-label="Main navigation" className="sticky top-0 z-40 glass-panel border-b border-[#D4A373]/20 shadow-xs transition-all duration-300">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-18">
           {/* Logo & Brand */}
@@ -151,8 +151,7 @@ const Navbar = () => {
             {/* Auth / Profile section */}
             {user ? (
               <div className="relative">
-                <button
-                  onClick={() => setUserDropdownOpen(!userDropdownOpen)}
+                <button type="button" onClick={() => setUserDropdownOpen(!userDropdownOpen)}
                   className="flex items-center gap-2.5 p-1.5 pr-3 rounded-xl bg-white/80 border border-[#D4A373]/30 hover:border-[#8B5E3C] transition-all"
                 >
                   <div className="w-8 h-8 rounded-lg bg-[#8B5E3C] text-[#FAEDCD] flex items-center justify-center font-bold text-sm">
@@ -190,8 +189,7 @@ const Navbar = () => {
                         My Orders
                       </Link>
                     )}
-                    <button
-                      onClick={() => {
+                    <button type="button" onClick={() => {
                         setUserDropdownOpen(false);
                         handleLogout();
                       }}
@@ -248,8 +246,7 @@ const Navbar = () => {
                 )}
               </Link>
             )}
-            <button
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            <button type="button" onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               className="p-2 text-[#2C1810] focus:outline-none"
             >
               {mobileMenuOpen ? <X className="w-6 h-6" /> : <MenuIcon className="w-6 h-6" />}
@@ -324,8 +321,7 @@ const Navbar = () => {
                 <User className="w-4 h-4 text-[#8B5E3C]" />
                 <span className="text-xs font-bold text-[#2C1810]">{user.name} ({user.role})</span>
               </div>
-              <button
-                onClick={() => {
+              <button type="button" onClick={() => {
                   setMobileMenuOpen(false);
                   handleLogout();
                 }}
