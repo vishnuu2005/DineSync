@@ -9,11 +9,15 @@ export default defineConfig({
     chunkSizeWarningLimit: 700,
     rollupOptions: {
       output: {
-        manualChunks: {
-          'vendor-react': ['react', 'react-dom', 'react-router-dom'],
-          'vendor-charts': ['recharts'],
-          'vendor-pdf': ['jspdf'],
-          'vendor-realtime': ['socket.io-client', 'axios'],
+        manualChunks(id) {
+          if (id.includes('node_modules')) {
+            if (id.includes('recharts')) return 'vendor-charts';
+            if (id.includes('jspdf')) return 'vendor-pdf';
+            if (id.includes('socket.io-client') || id.includes('axios')) return 'vendor-realtime';
+            if (id.includes('react-dom') || id.includes('react-router-dom') || id.includes('/react/')) {
+              return 'vendor-react';
+            }
+          }
         },
       },
     },
