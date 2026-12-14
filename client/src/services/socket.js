@@ -1,3 +1,6 @@
+/**
+ * Singleton Socket.IO client manager with automatic reconnection for real-time updates.
+ */
 import { io } from 'socket.io-client';
 
 let socket = null;
