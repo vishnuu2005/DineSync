@@ -118,8 +118,7 @@ const AdminSidebar = ({ mobileOpen, setMobileOpen }) => {
             </div>
           </div>
 
-          <button
-            onClick={handleLogout}
+          <button type="button" onClick={handleLogout}
             className="w-full py-2 px-3 rounded-xl bg-red-950/40 hover:bg-red-900/60 text-red-300 text-xs font-semibold flex items-center justify-center gap-2 border border-red-800/30 transition-colors"
           >
             <LogOut className="w-3.5 h-3.5" />
