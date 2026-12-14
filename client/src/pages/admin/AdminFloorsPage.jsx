@@ -1,3 +1,6 @@
+/**
+ * Admin floor zones and dining table configuration page.
+ */
 import React, { useState, useEffect } from 'react';
 import AdminSidebar from '../../components/admin/AdminSidebar';
 import AdminHeader from '../../components/admin/AdminHeader';
