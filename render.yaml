@@ -1,3 +1,5 @@
+# Render Blueprint for DineSync unified Node.js + Vite SPA deployment
+# Ensure MONGO_URI, JWT_SECRET, and Razorpay keys are configured in the Render dashboard.
 services:
   - type: web
     name: dinesync-platform
