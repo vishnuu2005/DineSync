@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { useParams, useSearchParams, Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { useCart } from '../context/CartContext';
@@ -55,13 +55,9 @@ const CustomerDashboard = () => {
     } else if (tableParam) {
       setTableFromQR(tableParam);
     }
-  }, [token, searchParams]);
+  }, [token, searchParams, setTableFromToken, setTableFromQR]);
 
-  useEffect(() => {
-    fetchMenuData();
-  }, [activeCategory, searchTerm]);
-
-  const fetchMenuData = async () => {
+  const fetchMenuData = useCallback(async () => {
     try {
       setLoading(true);
       let url = '/products';
@@ -95,7 +91,11 @@ const CustomerDashboard = () => {
     } finally {
       setLoading(false);
     }
-  };
+  }, [activeCategory, searchTerm]);
+
+  useEffect(() => {
+    fetchMenuData();
+  }, [fetchMenuData]);
 
   const handlePersonsChange = (e) => {
     const val = e.target.value;
