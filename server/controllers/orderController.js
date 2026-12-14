@@ -4,6 +4,7 @@
  */
 const mongoose = require('mongoose');
 const Order = require('../models/Order');
+const { isValidObjectId } = require('../utils/validators');
 const Table = require('../models/Table');
 const Product = require('../models/Product');
 const RestaurantSettings = require('../models/RestaurantSettings');
@@ -389,6 +390,9 @@ const getMyOrders = async (req, res) => {
 // @access  Private/Staff or Public with Token
 const getOrderById = async (req, res) => {
   try {
+    if (!isValidObjectId(req.params.id)) {
+      return res.status(400).json({ message: 'Invalid order ID format.' });
+    }
     const order = await Order.findById(req.params.id)
       .populate('customer', 'name email phone')
       .populate('paymentTransaction');
