@@ -31,7 +31,8 @@ const createCategory = async (req, res) => {
     }
 
     const trimmed = name.trim();
-    const existing = await Category.findOne({ name: { $regex: new RegExp(`^${trimmed}$`, 'i') } });
+    const escaped = trimmed.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const existing = await Category.findOne({ name: { $regex: new RegExp(`^${escaped}$`, 'i') } });
 
     if (existing) {
       if (existing.isArchived) {
