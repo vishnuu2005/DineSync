@@ -65,4 +65,6 @@ tableSchema.methods.regenerateQRToken = function () {
   return this.qrToken;
 };
 
+tableSchema.index({ floor: 1, status: 1 });
+
 module.exports = mongoose.model('Table', tableSchema);
