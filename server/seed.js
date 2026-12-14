@@ -1,3 +1,7 @@
+/**
+ * @module seed
+ * @description Seeds initial café demo data (users, floors, tables, categories, products, settings).
+ */
 const mongoose = require('mongoose');
 const dotenv = require('dotenv');
 const crypto = require('crypto');
