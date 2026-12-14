@@ -1,3 +1,6 @@
+/**
+ * Admin table QR code generator, token rotation, and print view.
+ */
 import React, { useState, useEffect } from 'react';
 import AdminSidebar from '../../components/admin/AdminSidebar';
 import AdminHeader from '../../components/admin/AdminHeader';
