@@ -1,3 +1,6 @@
+/**
+ * Real-time alert modal notifying kitchen/staff of newly paid orders.
+ */
 import React from 'react';
 import { Bell, Users, CheckCircle2, X } from 'lucide-react';
 
@@ -28,8 +31,7 @@ const NewOrderModal = ({ order, onAccept, onClose }) => {
             </div>
           </div>
 
-          <button
-            onClick={onClose}
+          <button type="button" onClick={onClose}
             className="w-8 h-8 rounded-full bg-white text-gray-400 hover:text-gray-700 hover:bg-gray-100 flex items-center justify-center border border-gray-200 transition-colors"
           >
             <X className="w-4 h-4" />
@@ -107,14 +109,12 @@ const NewOrderModal = ({ order, onAccept, onClose }) => {
 
         {/* Action Buttons */}
         <div className="grid grid-cols-2 gap-3 pt-2">
-          <button
-            onClick={onClose}
+          <button type="button" onClick={onClose}
             className="py-3 px-4 rounded-xl border border-gray-300 bg-white hover:bg-gray-50 text-gray-700 font-bold text-xs transition-colors"
           >
             Dismiss Alert
           </button>
-          <button
-            onClick={() => onAccept(order._id)}
+          <button type="button" onClick={() => onAccept(order._id)}
             className="py-3 px-4 rounded-xl bg-[#8B5E3C] hover:bg-[#6F492E] text-white font-extrabold text-xs flex items-center justify-center gap-2 shadow-lg transition-all active:scale-[0.98]"
           >
             <CheckCircle2 className="w-4 h-4" />
