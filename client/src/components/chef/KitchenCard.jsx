@@ -18,8 +18,7 @@ const KitchenCard = ({ order, onStatusChange }) => {
       case 'Confirmed':
       case 'Pending':
         return (
-          <button
-            onClick={() => onStatusChange(order._id, 'Accepted')}
+          <button type="button" onClick={() => onStatusChange(order._id, 'Accepted')}
             className="w-full py-2.5 bg-[#8B5E3C] hover:bg-[#6F492E] text-white font-extrabold rounded-xl text-xs flex items-center justify-center gap-1.5 shadow-md transition-all active:scale-[0.98]"
           >
             <CheckCircle2 className="w-4 h-4" /> Accept Kitchen Order
@@ -27,8 +26,7 @@ const KitchenCard = ({ order, onStatusChange }) => {
         );
       case 'Accepted':
         return (
-          <button
-            onClick={() => onStatusChange(order._id, 'Preparing')}
+          <button type="button" onClick={() => onStatusChange(order._id, 'Preparing')}
             className="w-full py-2.5 bg-amber-600 hover:bg-amber-700 text-white font-extrabold rounded-xl text-xs flex items-center justify-center gap-1.5 shadow-md transition-all active:scale-[0.98]"
           >
             <Flame className="w-4 h-4" /> Start Cooking / Brew
@@ -36,8 +34,7 @@ const KitchenCard = ({ order, onStatusChange }) => {
         );
       case 'Preparing':
         return (
-          <button
-            onClick={() => onStatusChange(order._id, 'Ready')}
+          <button type="button" onClick={() => onStatusChange(order._id, 'Ready')}
             className="w-full py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold rounded-xl text-xs flex items-center justify-center gap-1.5 shadow-md transition-all active:scale-[0.98]"
           >
             <Bell className="w-4 h-4" /> Mark Ready for Service
@@ -45,8 +42,7 @@ const KitchenCard = ({ order, onStatusChange }) => {
         );
       case 'Ready':
         return (
-          <button
-            onClick={() => onStatusChange(order._id, 'Served')}
+          <button type="button" onClick={() => onStatusChange(order._id, 'Served')}
             className="w-full py-2.5 bg-teal-700 hover:bg-teal-800 text-white font-extrabold rounded-xl text-xs flex items-center justify-center gap-1.5 shadow-md transition-all active:scale-[0.98]"
           >
             <CheckCheck className="w-4 h-4" /> Handed to Floor Waiter
