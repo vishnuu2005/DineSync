@@ -20,6 +20,7 @@ const ProductCard = ({ product }) => {
           alt={product.name}
           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
           loading="lazy"
+          decoding="async"
           onError={(e) => handleImageError(e, product.category)}
         />
 
@@ -78,16 +79,14 @@ const ProductCard = ({ product }) => {
           {product.available ? (
             quantityInCart > 0 ? (
               <div className="flex items-center justify-between w-full bg-[#FAF7F2] p-1 rounded-xl border border-[#D4A373]/30">
-                <button
-                  onClick={() => updateQuantity(product._id, quantityInCart - 1)}
+                <button type="button" onClick={() => updateQuantity(product._id, quantityInCart - 1)}
                   className="w-8 h-8 rounded-lg bg-white border border-[#D4A373]/40 flex items-center justify-center text-[#8B5E3C] hover:bg-[#8B5E3C] hover:text-white transition-colors shadow-2xs"
                   title="Decrease quantity"
                 >
                   <Minus className="w-3.5 h-3.5" />
                 </button>
                 <span className="font-bold text-sm text-[#2C1810] px-2">{quantityInCart} in cart</span>
-                <button
-                  onClick={() => updateQuantity(product._id, quantityInCart + 1)}
+                <button type="button" onClick={() => updateQuantity(product._id, quantityInCart + 1)}
                   className="w-8 h-8 rounded-lg bg-[#8B5E3C] flex items-center justify-center text-white hover:bg-[#6F492E] transition-colors shadow-2xs"
                   title="Increase quantity"
                 >
@@ -95,8 +94,7 @@ const ProductCard = ({ product }) => {
                 </button>
               </div>
             ) : (
-              <button
-                onClick={() => addToCart(product, 1)}
+              <button type="button" onClick={() => addToCart(product, 1)}
                 className="w-full py-2 px-3 bg-[#8B5E3C] hover:bg-[#6F492E] text-white rounded-xl text-xs font-bold flex items-center justify-center gap-2 transition-all shadow-xs active:scale-[0.98]"
               >
                 <ShoppingBag className="w-4 h-4" />
