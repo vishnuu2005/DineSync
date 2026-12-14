@@ -9,6 +9,7 @@ import SearchBar from '../components/customer/SearchBar';
 import ProductCard from '../components/customer/ProductCard';
 import LoadingSpinner from '../components/common/LoadingSpinner';
 import api from '../services/api';
+import useDebounce from '../hooks/useDebounce';
 import {
   Coffee,
   ShoppingBag,
@@ -42,6 +43,7 @@ const CustomerDashboard = () => {
   const [loading, setLoading] = useState(true);
   const [activeCategory, setActiveCategory] = useState('All');
   const [searchTerm, setSearchTerm] = useState('');
+  const debouncedSearch = useDebounce(searchTerm, 250);
   const [vegOnlyFilter, setVegOnlyFilter] = useState(false);
   const [personsInputError, setPersonsInputError] = useState('');
 
@@ -66,8 +68,8 @@ const CustomerDashboard = () => {
       if (activeCategory !== 'All') {
         params.append('category', activeCategory);
       }
-      if (searchTerm.trim()) {
-        params.append('search', searchTerm.trim());
+      if (debouncedSearch.trim()) {
+        params.append('search', debouncedSearch.trim());
       }
       params.append('availableOnly', 'true');
 
@@ -91,7 +93,7 @@ const CustomerDashboard = () => {
     } finally {
       setLoading(false);
     }
-  }, [activeCategory, searchTerm]);
+  }, [activeCategory, debouncedSearch]);
 
   useEffect(() => {
     fetchMenuData();
