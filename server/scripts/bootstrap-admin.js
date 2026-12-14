@@ -1,3 +1,7 @@
+/**
+ * @module bootstrap-admin
+ * @description CLI script to create or verify the initial administrator account.
+ */
 const mongoose = require('mongoose');
 const dotenv = require('dotenv');
 const connectDB = require('../config/db');
