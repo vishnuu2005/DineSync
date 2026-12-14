@@ -1,3 +1,6 @@
+/**
+ * Renders printable/downloadable QR code cards for restaurant dining tables.
+ */
 import React, { useRef, useState } from 'react';
 import { QRCodeCanvas } from 'qrcode.react';
 import { Download, Printer, Eye, RefreshCw } from 'lucide-react';
@@ -238,22 +241,19 @@ const TableQRCode = ({ table, onView, onRegenerate }) => {
         </button>
 
         <div className="grid grid-cols-2 gap-2">
-          <button
-            onClick={handleDownload}
+          <button type="button" onClick={handleDownload}
             className="py-2 px-3 rounded-xl bg-[#FAF7F2] hover:bg-[#8B5E3C] hover:text-white text-[#8B5E3C] text-xs font-bold border border-[#D4A373]/30 flex items-center justify-center gap-1.5 transition-colors"
           >
             <Download className="w-3.5 h-3.5" /> PNG Label
           </button>
-          <button
-            onClick={handlePrint}
+          <button type="button" onClick={handlePrint}
             className="py-2 px-3 rounded-xl bg-[#FAF7F2] hover:bg-[#2C1810] hover:text-white text-[#2C1810] text-xs font-bold border border-[#D4A373]/30 flex items-center justify-center gap-1.5 transition-colors"
           >
             <Printer className="w-3.5 h-3.5" /> Print
           </button>
         </div>
 
-        <button
-          onClick={handleRegenerateClick}
+        <button type="button" onClick={handleRegenerateClick}
           disabled={regenerating}
           className="w-full py-1.5 rounded-xl text-[11px] font-semibold text-gray-500 hover:text-red-700 hover:bg-red-50 flex items-center justify-center gap-1.5 transition-colors disabled:opacity-50"
           title="Revoke and issue a new secure QR token"
