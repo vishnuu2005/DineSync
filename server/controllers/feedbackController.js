@@ -3,6 +3,7 @@
  * @description Handles customer feedback & rating endpoints.
  */
 const Feedback = require('../models/Feedback');
+const { isValidObjectId } = require('../utils/validators');
 const Order = require('../models/Order');
 
 // @desc    Submit feedback/rating for a completed order
@@ -14,6 +15,9 @@ const submitFeedback = async (req, res) => {
 
     if (!orderId || !rating) {
       return res.status(400).json({ message: 'Order ID and rating are required' });
+    }
+    if (!isValidObjectId(String(orderId))) {
+      return res.status(400).json({ message: 'Invalid order ID format' });
     }
 
     const ratingNum = Number(rating);
