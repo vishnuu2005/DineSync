@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { jsPDF } from 'jspdf';
 import confetti from 'canvas-confetti';
@@ -27,6 +27,27 @@ const OrderStatusPage = () => {
   const [error, setError] = useState('');
   const [refreshing, setRefreshing] = useState(false);
   const [downloadingPdf, setDownloadingPdf] = useState(false);
+
+  const fetchOrderDetails = useCallback(async () => {
+    try {
+      setRefreshing(true);
+      const [orderRes, receiptRes] = await Promise.all([
+        api.get(`/public/orders/${token}`),
+        api.get(`/public/orders/${token}/receipt`).catch(() => ({ data: null })),
+      ]);
+
+      setOrder(orderRes.data);
+      if (receiptRes.data) {
+        setReceipt(receiptRes.data);
+      }
+    } catch (err) {
+      console.error('Fetch order tracking error:', err);
+      setError('Could not locate order. Please check the link or contact restaurant staff.');
+    } finally {
+      setLoading(false);
+      setRefreshing(false);
+    }
+  }, [token, fetchOrderDetails, order?._id]);
 
   useEffect(() => {
     fetchOrderDetails();
@@ -61,26 +82,7 @@ const OrderStatusPage = () => {
     };
   }, [token]);
 
-  const fetchOrderDetails = async () => {
-    try {
-      setRefreshing(true);
-      const [orderRes, receiptRes] = await Promise.all([
-        api.get(`/public/orders/${token}`),
-        api.get(`/public/orders/${token}/receipt`).catch(() => ({ data: null })),
-      ]);
 
-      setOrder(orderRes.data);
-      if (receiptRes.data) {
-        setReceipt(receiptRes.data);
-      }
-    } catch (err) {
-      console.error('Fetch order tracking error:', err);
-      setError('Could not locate order. Please check the link or contact restaurant staff.');
-    } finally {
-      setLoading(false);
-      setRefreshing(false);
-    }
-  };
 
   const handleDownloadPDF = () => {
     if (!order) return;
