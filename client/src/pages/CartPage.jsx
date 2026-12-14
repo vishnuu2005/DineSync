@@ -229,8 +229,7 @@ const CartPage = () => {
                   <span className="text-xs font-bold text-[#8B5E3C] uppercase tracking-wider">
                     Selected Dishes ({cartItems.reduce((acc, i) => acc + i.quantity, 0)})
                   </span>
-                  <button
-                    onClick={() => clearCart(false)}
+                  <button type="button" onClick={() => clearCart(false)}
                     className="text-xs font-semibold text-red-600 hover:underline flex items-center gap-1"
                   >
                     <Trash2 className="w-3.5 h-3.5" /> Clear All
@@ -262,15 +261,13 @@ const CartPage = () => {
                       </div>
 
                       <div className="flex items-center gap-2 bg-[#FAF7F2] p-1 rounded-xl border border-[#D4A373]/30">
-                        <button
-                          onClick={() => updateQuantity(item._id, item.quantity - 1)}
+                        <button type="button" onClick={() => updateQuantity(item._id, item.quantity - 1)}
                           className="w-7 h-7 rounded-lg bg-white text-[#8B5E3C] flex items-center justify-center hover:bg-[#8B5E3C] hover:text-white transition-colors border border-gray-200"
                         >
                           <Minus className="w-3 h-3" />
                         </button>
                         <span className="font-bold text-xs px-1 text-[#2C1810]">{item.quantity}</span>
-                        <button
-                          onClick={() => updateQuantity(item._id, item.quantity + 1)}
+                        <button type="button" onClick={() => updateQuantity(item._id, item.quantity + 1)}
                           className="w-7 h-7 rounded-lg bg-white text-[#8B5E3C] flex items-center justify-center hover:bg-[#8B5E3C] hover:text-white transition-colors border border-gray-200"
                         >
                           <Plus className="w-3 h-3" />
@@ -427,8 +424,7 @@ const CartPage = () => {
                   </p>
                 </div>
 
-                <button
-                  onClick={handleProceedToPayment}
+                <button type="button" onClick={handleProceedToPayment}
                   disabled={submitting}
                   className="w-full py-4 rounded-2xl bg-gradient-to-r from-[#8B5E3C] to-[#6F492E] hover:from-[#6F492E] hover:to-[#573720] text-white font-extrabold text-sm shadow-xl hover:shadow-2xl transition-all transform active:scale-98 disabled:opacity-60 flex items-center justify-center gap-2"
                 >
