@@ -3,6 +3,7 @@
  * @description Handles staff management and admin analytics endpoints.
  */
 const User = require('../models/User');
+const { isValidObjectId } = require('../utils/validators');
 const Order = require('../models/Order');
 const Table = require('../models/Table');
 const PaymentTransaction = require('../models/PaymentTransaction');
@@ -133,6 +134,9 @@ const createStaff = async (req, res) => {
 const updateStaff = async (req, res) => {
   try {
     const { name, phone, role, password } = req.body;
+    if (!isValidObjectId(req.params.id)) {
+      return res.status(400).json({ message: 'Invalid user ID format.' });
+    }
     const staff = await User.findById(req.params.id);
 
     if (!staff) {
