@@ -74,7 +74,7 @@ const loginUser = async (req, res) => {
   try {
     const { email, password, requiredRole } = req.body;
 
-    if (!email || !password) {
+    if (typeof email !== 'string' || typeof password !== 'string' || !email.trim() || !password) {
       return res.status(400).json({ message: 'Please provide both email and password.' });
     }
 
