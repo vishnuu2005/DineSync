@@ -1,3 +1,6 @@
+/**
+ * Admin operational overview dashboard with live revenue and order KPIs.
+ */
 import React, { useState, useEffect } from 'react';
 import AdminSidebar from '../../components/admin/AdminSidebar';
 import AdminHeader from '../../components/admin/AdminHeader';
