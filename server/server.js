@@ -5,6 +5,7 @@ const cookieParser = require('cookie-parser');
 const dotenv = require('dotenv');
 const connectDB = require('./config/db');
 const { initSocket } = require('./utils/socket');
+const securityHeaders = require('./middleware/securityHeaders');
 
 // Load environment variables
 dotenv.config();
@@ -33,12 +34,16 @@ app.use(
       if (!origin || allowedOrigins.includes(origin)) {
         return callback(null, true);
       }
+      if (process.env.NODE_ENV === 'production') {
+        return callback(new Error('Origin not allowed by CORS'));
+      }
       return callback(null, true); // Dev-friendly permissive for local testing
     },
     credentials: true,
   })
 );
 
+app.use(securityHeaders);
 app.use(cookieParser());
 
 // Express JSON with raw body capture for webhook HMAC signature verification & high-res image payloads
