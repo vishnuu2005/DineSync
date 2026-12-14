@@ -3,6 +3,7 @@
  * @description Handles menu product catalog & availability management.
  */
 const Product = require('../models/Product');
+const { isValidObjectId } = require('../utils/validators');
 const Category = require('../models/Category');
 const AuditLog = require('../models/AuditLog');
 const { getIO } = require('../utils/socket');
@@ -138,6 +139,9 @@ const updateProduct = async (req, res) => {
   try {
     const { name, description, price, category, categoryId, image, available, type, preparationTimeMinutes } =
       req.body;
+    if (!isValidObjectId(req.params.id)) {
+      return res.status(400).json({ message: 'Invalid product ID format.' });
+    }
     const product = await Product.findById(req.params.id);
 
     if (!product) {
