@@ -5,6 +5,7 @@
 const User = require('../models/User');
 const AuditLog = require('../models/AuditLog');
 const generateToken = require('../utils/generateToken');
+const { isValidEmail } = require('../utils/validators');
 
 const setCookieToken = (res, token) => {
   const isProd = process.env.NODE_ENV === 'production';
@@ -23,8 +24,16 @@ const registerUser = async (req, res) => {
   try {
     const { name, email, phone, password, confirmPassword } = req.body;
 
-    if (!name || !email || !phone || !password) {
+    if (typeof name !== 'string' || typeof email !== 'string' || typeof phone !== 'string' || typeof password !== 'string' || !name.trim() || !email.trim() || !phone.trim() || !password) {
       return res.status(400).json({ message: 'Please fill in all required fields.' });
+    }
+
+    if (!isValidEmail(email)) {
+      return res.status(400).json({ message: 'Please provide a valid email address.' });
+    }
+
+    if (password.length < 6) {
+      return res.status(400).json({ message: 'Password must be at least 6 characters long.' });
     }
 
     if (confirmPassword && password !== confirmPassword) {
