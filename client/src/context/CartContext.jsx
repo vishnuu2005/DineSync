@@ -1,7 +1,7 @@
 /**
  * Shopping cart & table QR session context for DineSync customer ordering.
  */
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
 import api from '../services/api';
 
 const CartContext = createContext();
@@ -171,7 +171,7 @@ export const CartProvider = ({ children }) => {
   }, []);
 
   // Method to resolve and lock table from QR Code token (/menu/t/:token)
-  const setTableFromToken = async (tokenStr) => {
+  const setTableFromToken = useCallback(async (tokenStr) => {
     if (!tokenStr) return null;
     const cleanToken = tokenStr.toString().trim();
     try {
@@ -233,10 +233,10 @@ export const CartProvider = ({ children }) => {
       setTableOccupiedNotice(err.response?.data?.message || 'Invalid or revoked QR code. Please scan a valid table QR or select below.');
       return null;
     }
-  };
+  }, []);
 
   // Method to detect table from table number or query (?table=1)
-  const setTableFromQR = async (tableNumStr) => {
+  const setTableFromQR = useCallback(async (tableNumStr) => {
     if (!tableNumStr) return;
     const cleanNum = tableNumStr.toString().trim();
     // Check if it is a 32-character hex QR token
@@ -266,7 +266,7 @@ export const CartProvider = ({ children }) => {
       console.warn('Failed to resolve table by number, trying public table token endpoint:', err.message);
       return await setTableFromToken(cleanNum);
     }
-  };
+  }, [setTableFromToken]);
 
   const addToCart = (product, quantityToAdd = 1) => {
     setCartItems((prevItems) => {
