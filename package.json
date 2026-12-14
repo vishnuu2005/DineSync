@@ -10,6 +10,7 @@
     "seed": "npm --prefix server run seed",
     "bootstrap:admin": "npm --prefix server run bootstrap:admin",
     "test": "npm --prefix server test",
+    "test:unit": "npm --prefix server run test:unit",
     "install:all": "npm --prefix server install && npm --prefix client install",
     "postinstall": "npm --prefix server install && npm --prefix client install",
     "build": "npm --prefix client run build"
