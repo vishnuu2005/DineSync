@@ -3,6 +3,7 @@
  * @description Handles Razorpay payment initiation, HMAC verification, and refunds.
  */
 const PaymentTransaction = require('../models/PaymentTransaction');
+const { isValidObjectId } = require('../utils/validators');
 const Order = require('../models/Order');
 const AuditLog = require('../models/AuditLog');
 const {
@@ -172,6 +173,9 @@ const getAdminPayments = async (req, res) => {
 const processRefund = async (req, res) => {
   try {
     const { reason, amount } = req.body;
+    if (!isValidObjectId(req.params.id)) {
+      return res.status(400).json({ message: 'Invalid payment ID format.' });
+    }
     const payment = await PaymentTransaction.findById(req.params.id);
 
     if (!payment) {
