@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { useParams, useSearchParams, Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { useCart } from '../context/CartContext';
@@ -9,6 +9,7 @@ import SearchBar from '../components/customer/SearchBar';
 import ProductCard from '../components/customer/ProductCard';
 import LoadingSpinner from '../components/common/LoadingSpinner';
 import api from '../services/api';
+import useDebounce from '../hooks/useDebounce';
 import {
   Coffee,
   ShoppingBag,
@@ -42,6 +43,7 @@ const CustomerDashboard = () => {
   const [loading, setLoading] = useState(true);
   const [activeCategory, setActiveCategory] = useState('All');
   const [searchTerm, setSearchTerm] = useState('');
+  const debouncedSearch = useDebounce(searchTerm, 250);
   const [vegOnlyFilter, setVegOnlyFilter] = useState(false);
   const [personsInputError, setPersonsInputError] = useState('');
 
@@ -55,13 +57,9 @@ const CustomerDashboard = () => {
     } else if (tableParam) {
       setTableFromQR(tableParam);
     }
-  }, [token, searchParams]);
+  }, [token, searchParams, setTableFromToken, setTableFromQR]);
 
-  useEffect(() => {
-    fetchMenuData();
-  }, [activeCategory, searchTerm]);
-
-  const fetchMenuData = async () => {
+  const fetchMenuData = useCallback(async () => {
     try {
       setLoading(true);
       let url = '/products';
@@ -70,8 +68,8 @@ const CustomerDashboard = () => {
       if (activeCategory !== 'All') {
         params.append('category', activeCategory);
       }
-      if (searchTerm.trim()) {
-        params.append('search', searchTerm.trim());
+      if (debouncedSearch.trim()) {
+        params.append('search', debouncedSearch.trim());
       }
       params.append('availableOnly', 'true');
 
@@ -95,7 +93,11 @@ const CustomerDashboard = () => {
     } finally {
       setLoading(false);
     }
-  };
+  }, [activeCategory, debouncedSearch]);
+
+  useEffect(() => {
+    fetchMenuData();
+  }, [fetchMenuData]);
 
   const handlePersonsChange = (e) => {
     const val = e.target.value;
