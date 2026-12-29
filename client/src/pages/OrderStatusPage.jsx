@@ -47,7 +47,7 @@ const OrderStatusPage = () => {
       setLoading(false);
       setRefreshing(false);
     }
-  }, [token, fetchOrderDetails, order?._id]);
+  }, [token]);
 
   useEffect(() => {
     fetchOrderDetails();
@@ -80,7 +80,7 @@ const OrderStatusPage = () => {
         socket.off('orderStatusUpdated');
       }
     };
-  }, [token]);
+  }, [token, fetchOrderDetails, order?._id]);
 
 
 
