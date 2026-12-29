@@ -43,7 +43,7 @@ const AdminOrdersPage = () => {
     } finally {
       setLoading(false);
     }
-  }, [fetchOrders]);
+  }, [selectedStatus, tableFilter, searchQuery]);
 
   useEffect(() => {
     fetchOrders();
@@ -68,7 +68,7 @@ const AdminOrdersPage = () => {
         socket.off('orderDeleted');
       }
     };
-  }, [selectedStatus, tableFilter]);
+  }, [fetchOrders]);
 
 
 

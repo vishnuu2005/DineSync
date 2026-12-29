@@ -17,6 +17,20 @@ const OrderConfirmationPage = () => {
   const [error, setError] = useState('');
   const [refreshing, setRefreshing] = useState(false);
 
+  const fetchOrderDetails = useCallback(async () => {
+    try {
+      setRefreshing(true);
+      const res = await api.get(`/orders/${id}`);
+      setOrder(res.data);
+    } catch (err) {
+      console.error('Fetch order error:', err);
+      setError('Could not retrieve order receipt details.');
+    } finally {
+      setLoading(false);
+      setRefreshing(false);
+    }
+  }, [id]);
+
   useEffect(() => {
     fetchOrderDetails();
 
@@ -42,21 +56,6 @@ const OrderConfirmationPage = () => {
       }
     };
   }, [id, fetchOrderDetails]);
-
-
-  const fetchOrderDetails = useCallback(async () => {
-    try {
-      setRefreshing(true);
-      const res = await api.get(`/orders/${id}`);
-      setOrder(res.data);
-    } catch (err) {
-      console.error('Fetch order error:', err);
-      setError('Could not retrieve order receipt details.');
-    } finally {
-      setLoading(false);
-      setRefreshing(false);
-    }
-  }, [id]);
 
   if (loading) {
     return (
